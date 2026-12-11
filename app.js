@@ -48,9 +48,9 @@ function renderPatients() {
   //   Keep every patient when selected is "all".
   //   Otherwise keep only patients whose status matches selected.
   //   Hint: allPatients.filter(p => selected === "all" || p.status === selected)
-  const filtered = allPatients.filter(p =>
-    selected === "all" || p.status === selected
-);
+ const visiblePatients = allPatients.filter(p=> 
+  selected === "all" || p.status === selected
+ );
 
   visiblePatients.forEach(createPatientCard);
   patientCount.textContent = visiblePatients.length + " of " + allPatients.length + " patients shown";
@@ -86,6 +86,7 @@ function createPatientCard(patient) {
   //   code, value and unit (for example "HR 118 bpm"), and append it to observationList.
   //   Hint: (patient.observations ?? []).forEach(obs => { ... })
   const observationList = card.querySelector(".observation-list");
+  observationList.replaceChildren();
   
   (patient.observations ?? []).forEach(obs => {
     const item = document.createElement("li");
